@@ -390,8 +390,22 @@ a {
     padding-top: 20px;
 }
 /* ========================================================== */
-/* (RESPONSIVE)*/
+/* 🔥 5. MEDIA QUERIES (RESPONSIVE)              */
 /* ========================================================== */
+
+/* ---------------------------------------------------------- */
+/* ปุ่ม Hamburger Icon (ซ่อนไว้ในโหมด Desktop)                */
+/* ---------------------------------------------------------- */
+.menu-toggle-btn {
+    display: none; 
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--primary-blue);
+    cursor: pointer;
+    padding: 0;
+}
+
 
 /* ---------------------------------------------------------- */
 /* A. ปรับสำหรับ Tablet/Small Desktop (สูงสุด 1024px)         */
@@ -410,11 +424,19 @@ a {
     .hero-content h2 {
         font-size: 3em;
     }
+    
+    .hero-content p {
+        font-size: 1.1em;
+    }
+    
+    /* Search Bar - ปรับ input ให้เล็กลงหน่อย */
+    .search-bar input {
+        width: 250px; 
+    }
 
     /* Featured Listings Grid */
     .listings-grid {
         gap: 20px;
-        /* ปรับให้แสดง 2 คอลัมน์ในขนาดแท็บเล็ต */
         flex-wrap: wrap; 
     }
 
@@ -430,11 +452,150 @@ a {
 
     .footer-col {
         flex: 1 1 50%; /* ให้แสดง 2 คอลัมน์ */
+        padding: 0 10px;
         margin-bottom: 30px;
     }
     
     .footer-col.about {
-        flex: 1 1 100%; /* ให้ส่วน About อยู่เต็มบรรทัด */
+        flex: 1 1 100%; 
+        padding: 0;
     }
 }
 
+
+/* ---------------------------------------------------------- */
+/* B. ปรับสำหรับ Mobile Devices (สูงสุด 768px)               */
+/* ---------------------------------------------------------- */
+@media (max-width: 768px) {
+    
+    /* 1. Header & Navigation (Hamburger Menu) */
+    .header {
+        flex-direction: row; /* วาง Logo และ Hamburger Icon ในแนวนอน */
+        justify-content: space-between; 
+        align-items: center;
+        padding: 15px 5%;
+    }
+
+    .menu-toggle-btn {
+        display: block; /* **แสดงปุ่ม Hamburger** */
+        order: 2; /* จัดลำดับให้อยู่หลัง Logo */
+    }
+    
+    .logo {
+        order: 1;
+    }
+    
+    .contact-btn {
+        display: none; /* ซ่อนปุ่ม Contact เพื่อให้พื้นที่ */
+    }
+
+    .navbar {
+        display: none; /* ซ่อนเมนูหลักไว้เสมอ */
+        position: absolute;
+        top: 55px; /* เลื่อนลงมาจาก Header */
+        left: 0;
+        width: 100%;
+        background-color: white;
+        box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+        flex-direction: column; 
+        padding: 10px 0;
+        z-index: 999;
+    }
+
+    .navbar a {
+        margin: 0;
+        padding: 12px 5%; /* เพิ่ม Padding ให้กดง่าย */
+        border-bottom: 1px solid #f0f0f0;
+        text-align: left;
+        width: 100%;
+        color: var(--text-dark); /* เปลี่ยนสีลิงก์เป็นสีดำเมื่อเปิดเมนู */
+    }
+
+    /* คลาสที่ถูกเพิ่มด้วย JavaScript เมื่อกดปุ่ม */
+    .navbar.active {
+        display: flex; /* **แสดงเมนูเมื่อมีคลาส active** */
+    }
+
+    /* 2. Hero Section */
+    .hero-section {
+        height: 65vh; 
+    }
+
+    .hero-content h2 {
+        font-size: 2em; /* ลดขนาดหัวข้อ */
+    }
+
+    .hero-content p {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+
+    /* 3. Search Bar (เรียงเป็นแนวตั้ง) */
+    .search-bar {
+        flex-direction: column; 
+        padding: 12px;
+    }
+
+    .search-bar select,
+    .search-bar input,
+    .search-btn {
+        width: 100%; 
+        margin-right: 0;
+        margin-bottom: 8px; 
+        padding: 14px 12px;
+    }
+
+    /* 4. Featured Listings */
+    .featured-listings {
+        padding: 40px 5%;
+    }
+
+    .listings-grid {
+        flex-direction: column; /* เรียงการ์ดเป็น 1 คอลัมน์ */
+        gap: 25px;
+    }
+    
+    /* 5. Footer */
+    .footer-content {
+        flex-direction: column; 
+    }
+
+    .footer-col {
+        padding: 0;
+        margin-bottom: 25px;
+        flex: 1 1 100%;
+    }
+}
+
+/* ---------------------------------------------------------- */
+/* C. ปรับสำหรับ Mobile ขนาดเล็กพิเศษ (สูงสุด 480px)           */
+/* ---------------------------------------------------------- */
+@media (max-width: 480px) {
+    
+    .logo h1 {
+        font-size: 22px; /* ลดขนาดโลโก้ */
+    }
+    
+    /* Hero Section */
+    .hero-content h2 {
+        font-size: 1.8em;
+    }
+    
+    .hero-content p {
+        font-size: 0.9em;
+    }
+    
+    /* Search Bar */
+    .search-bar {
+        padding: 10px;
+    }
+    
+    /* Listings */
+    .card-body h4 {
+        font-size: 1.3em;
+    }
+    
+    .price {
+        font-size: 1.2em;
+    }
+}
